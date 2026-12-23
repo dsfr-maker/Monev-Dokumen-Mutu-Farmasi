@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pengendalian Dokumen Jurusan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12302d;--mut:#5d7471;--head:#04403d;--teal:#0b7a6e;--gold:#c9a227;--bg:#f0f6f5;--line:#d9e6e3;--red:#d33f3a;--amb:#b97d08;--ok:#1d8a4b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--head);color:#fff;border-bottom:4px solid var(--gold);padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:19px;font-weight:800;line-height:1.25}header small{opacity:.85;font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav button{background:none;border:0;color:#fff;font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer}
+nav button.on{background:#fff;color:var(--head)}
+nav .who{font-size:13px;opacity:.9;margin:0 6px}nav .out{border:1px solid rgba(255,255,255,.4)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 70px}
+h2{font-size:27px;margin:0 0 4px;font-weight:800}h3{margin:0 0 12px;font-size:17px}
+.sub,.mut{color:var(--mut)}.sub{margin:0 0 18px}.mut{font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.card.red{border-top-color:var(--red)}.empty{color:var(--mut);text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:30px;line-height:1.2}.stat span{color:var(--mut);font-size:13px}
+.stat.a{border-left-color:var(--amb)}.stat.o{border-left-color:var(--ok)}.stat.r{border-left-color:var(--red)}
+label{display:block;font-weight:700;font-size:13px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-top:4px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+button{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}button.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}button.warn{background:var(--red)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#fdf1d6;color:var(--amb)}
+.chip.ok{background:#dcf3e5;color:var(--ok)}.chip.rev{background:#fbe0de;color:var(--red)}.chip.no{background:#e8eeed;color:var(--mut)}
+.note{border-left:4px solid var(--red);background:#fdf3f2;padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}
+.bar{height:8px;border-radius:9px;background:#e4ecea;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--ok)}
+.auth{max-width:440px;margin:30px auto}.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--teal);border:1px solid var(--line);flex:1}.tabs button.on{background:var(--teal);color:#fff}
+.auth form{display:grid;gap:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--head);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.show{opacity:1}#toast.err{background:var(--red)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const API_URL = 'GANTI_DENGAN_URL_WEB_APP_ANDA';   // URL /exec dari Apps Script
+const BRAND = { judul: 'Pengendalian Dokumen', sub: 'Jurusan Farmasi · Politeknik Kesehatan Kemenkes Makassar' };
+
+const S = { token: sessionStorage.getItem('t'), user: JSON.parse(sessionStorage.getItem('u') || 'null'), cfg: null, view: 'dokumen' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tgl = s => s ? new Date(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
+const run = f => Promise.resolve().then(f).catch(e => toast(e.message, 1));
+const JUDUL = { dosen: 'Dokumen Saya', kaprodi: 'Dokumen Prodi', kajur: 'Semua Dokumen' };
+
+function toast(m, err) {
+  const t = $('#toast'); t.textContent = m; t.className = 'show' + (err ? ' err' : '');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.className = '', 4500);
+}
+async function api(aksi, d) {
+  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ aksi, token: S.token }, d)) });
+  const j = await r.json();
+  if (!j.ok) { if (/sesi/i.test(j.pesan)) keluar(true); throw new Error(j.pesan); }
+  return j.data;
+}
+const chip = s => s ? `<span class="chip ${s === 'Disetujui' ? 'ok' : s === 'Perlu revisi' ? 'rev' : ''}">${esc(s)}</span>` : '<span class="chip no">Belum</span>';
+
+// ---------- sesi ----------
+function setSesi(r) {
+  S.token = r.token; S.user = r.user;
+  sessionStorage.setItem('t', r.token); sessionStorage.setItem('u', JSON.stringify(r.user));
+  S.view = 'dokumen'; render();
+}
+function keluar(diam) {
+  if (!diam && S.token) api('keluar').catch(() => 0);
+  sessionStorage.clear(); S.token = null; S.user = null; render();
+}
+function head(isi) {
+  return `<header><div><h1>${BRAND.judul}</h1><small>${BRAND.sub}</small></div><nav>${isi || ''}</nav></header>`;
+}
+function go(v) { S.view = v; render(); }
+
+// ---------- masuk / daftar ----------
+function viewAuth() {
+  const prodi = S.cfg.prodi.map(p => `<option>${esc(p)}</option>`).join('');
+  $('#app').innerHTML = head() + `<main><div class="card auth">
+    <div class="tabs"><button id="t1" class="on" onclick="tabAuth(1)">Masuk</button><button id="t2" onclick="tabAuth(2)">Daftar dosen</button></div>
+    <form id="f1" onsubmit="kirimAuth(event,'masuk')">
+      <label>Email<input name="email" type="email" required autocomplete="username"></label>
+      <label>Kata sandi<input name="password" type="password" required autocomplete="current-password"></label>
+      <button>Masuk</button></form>
+    <form id="f2" hidden onsubmit="kirimAuth(event,'daftar')">
+      <label>Nama lengkap dan gelar<input name="nama" required></label>
+      <label>Email<input name="email" type="email" required autocomplete="username"></label>
+      <label>NIDN/NIP<input name="nidn"></label>
+      <label>Program studi<select name="prodi">${prodi}</select></label>
+      <label>Kata sandi (minimal 8 karakter)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+      <button>Daftar dan masuk</button></form>
+    <p class="mut">Akun kaprodi dan kajur diaktifkan oleh admin jurusan setelah Anda mendaftar.</p></div></main>`;
+}
+function tabAuth(n) {
+  $('#f1').hidden = n !== 1; $('#f2').hidden = n !== 2;
+  $('#t1').className = n === 1 ? 'on' : ''; $('#t2').className = n === 2 ? 'on' : '';
+}
+function kirimAuth(ev, aksi) {
+  ev.preventDefault(); const b = ev.target.querySelector('button'); b.disabled = true;
+  run(async () => setSesi(await api(aksi, Object.fromEntries(new FormData(ev.target))))).finally(() => b.disabled = false);
+}
+
+// ---------- berkas ----------
+const baca = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+async function kirim(d, f) {
+  if (f.size > S.cfg.maksMB * 1048576) throw new Error('Ukuran berkas maksimal ' + S.cfg.maksMB + ' MB');
+  d.namaFile = f.name; d.mime = f.type || 'application/octet-stream'; d.b64 = await baca(f);
+  return api('unggah', d);
+}
+async function unduh(id) {
+  toast('Menyiapkan berkas...');
+  const r = await api('unduh', { id });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(r.b64), c => c.charCodeAt(0))], { type: r.mime }));
+  a.download = r.namaFile; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function unggah(ev) {
+  ev.preventDefault(); const f = ev.target, b = f.querySelector('button');
+  b.disabled = true; b.textContent = 'Mengunggah...';
+  run(async () => {
+    const d = Object.fromEntries(new FormData(f)), file = f.berkas.files[0];
+    if (!file) throw new Error('Pilih berkas terlebih dahulu');
+    delete d.berkas; await kirim(d, file);
+    toast('Dokumen diunggah dan diajukan untuk ditelaah'); await render();
+  }).finally(() => { b.disabled = false; b.textContent = '+ Unggah dokumen'; });
+}
+function perbaiki(id) {
+  const i = document.createElement('input'); i.type = 'file';
+  i.onchange = () => i.files[0] && run(async () => {
+    toast('Mengunggah perbaikan...'); await kirim({ id }, i.files[0]);
+    toast('Perbaikan diunggah dan diajukan ulang'); await render();
+  });
+  i.click();
+}
+async function putus(id, status) {
+  await api('telaah', { id, status, catatan: $('#c' + id).value });
+  toast(status === 'Disetujui' ? 'Dokumen disetujui' : 'Permintaan revisi terkirim'); await render();
+}
+
+// ---------- tampilan ----------
+async function vDokumen() {
+  const r = S.user.role;
+  const [docs, mk] = await Promise.all([api('dokumen'), r === 'dosen' ? api('matkul') : []]);
+  const kat = Object.keys(S.cfg.kategori).filter(k => S.cfg.kategori[k] === r);
+  const n = s => docs.filter(d => d.status === s).length;
+  const perbaikan = docs.filter(d => d.status === 'Perlu revisi' && d.email === S.user.email);
+  const info = { dosen: 'Unggah RPS, kontrak kuliah, dan bahan ajar. Kaprodi akan menelaahnya.',
+    kaprodi: 'Unggah dokumen prodi dan pantau dokumen dosen. Kajur menelaah dokumen prodi.',
+    kajur: 'Pantau seluruh dokumen jurusan dan telaah dokumen prodi.' }[r];
+  const form = kat.length ? `<div class="card"><h3>Unggah dokumen baru</h3>
+    <form onsubmit="unggah(event)"><div class="grid">
+      <label>Kategori<select name="kategori">${kat.map(k => `<option>${esc(k)}</option>`).join('')}</select></label>
+      <label>Judul dokumen<input name="judul" required placeholder="Contoh: Kimia Analisis Farmasi"></label>
+      ${r === 'dosen' ? `<label>Kode mata kuliah<input name="mk" list="mkl" placeholder="Pilih atau ketik kode"><datalist id="mkl">${mk.map(m => `<option value="${esc(m.kode)}" label="${esc(m.nama)}">`).join('')}</datalist></label>
+      <label>Program studi<select name="prodi">${S.cfg.prodi.map(p => `<option${p === S.user.prodi ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select></label>` : ''}
+      <label>Berkas (maks. ${S.cfg.maksMB} MB)<input type="file" name="berkas"></label>
+    </div><button>+ Unggah dokumen</button></form></div>` : '';
+  const perb = perbaikan.length ? `<div class="card red"><h3>Dokumen yang perlu diperbaiki (${perbaikan.length})</h3>
+    <p class="sub">Perbaiki sesuai catatan penelaah, lalu unggah perbaikan. Versi baru otomatis diajukan kembali.</p>
+    ${perbaikan.map(d => `<div class="item"><div class="row"><div><b>${esc(d.judul)}</b> <span class="mut">${esc(d.kategori)}, versi ${d.versi}</span> ${chip(d.status)}</div>
+      <button onclick="perbaiki('${esc(d.id)}')">Unggah perbaikan</button></div>
+      <div class="note"><b>${esc(d.peninjau)}</b> (${tgl(d.ditinjau)}): ${esc(d.catatan)}</div></div>`).join('')}</div>` : '';
+  const tabel = docs.length ? `<div class="wrap"><table><tr><th>Dokumen</th>${r !== 'dosen' ? '<th>Pengunggah</th>' : ''}<th>Prodi</th><th>Versi</th><th>Status</th><th>Diperbarui</th><th></th></tr>
+    ${docs.map(d => `<tr><td><b>${esc(d.judul)}</b><div class="mut">${esc(d.kategori)}${d.mk ? ', ' + esc(d.mk) : ''}</div></td>
+      ${r !== 'dosen' ? `<td>${esc(d.nama)}</td>` : ''}<td>${esc(d.prodi)}</td><td>${d.versi}</td><td>${chip(d.status)}</td><td>${tgl(d.diperbarui)}</td>
+      <td><button class="ghost" onclick="run(()=>unduh('${esc(d.id)}'))">Unduh</button></td></tr>`).join('')}</table></div>`
+    : '<p class="empty">Belum ada dokumen. Unggah dokumen pertama Anda di atas.</p>';
+  return `<h2>${JUDUL[r]}</h2><p class="sub">${info} Semester ${esc(S.cfg.semester)}.</p>
+    <div class="stats"><div class="stat"><b>${docs.length}</b><span>Total dokumen</span></div>
+    <div class="stat a"><b>${n('Diajukan')}</b><span>Menunggu telaah</span></div>
+    <div class="stat o"><b>${n('Disetujui')}</b><span>Disetujui</span></div>
+    <div class="stat r"><b>${n('Perlu revisi')}</b><span>Perlu revisi</span></div></div>
+    ${perb}${form}<div class="card"><h3>Daftar dokumen</h3>${tabel}</div>`;
+}
+async function vTelaah() {
+  const q = (await api('dokumen')).filter(d => d.bisaTelaah);
+  return `<h2>Telaah dokumen</h2><p class="sub">Dokumen yang menunggu keputusan Anda. Beri catatan jika meminta revisi.</p>` +
+    (q.length ? q.map(d => `<div class="card"><div class="row"><div><b>${esc(d.judul)}</b> <span class="mut">${esc(d.kategori)}, versi ${d.versi}</span>
+      <div class="mut">${esc(d.nama)}, ${esc(d.prodi)}${d.mk ? ', ' + esc(d.mk) : ''}. Diajukan ${tgl(d.diperbarui)}</div></div>
+      <button class="ghost" onclick="run(()=>unduh('${esc(d.id)}'))">Unduh</button></div>
+      <textarea id="c${esc(d.id)}" placeholder="Catatan (wajib jika meminta revisi)"></textarea>
+      <div class="row" style="justify-content:flex-start"><button onclick="run(()=>putus('${esc(d.id)}','Disetujui'))">Setujui</button>
+      <button class="warn" onclick="run(()=>putus('${esc(d.id)}','Perlu revisi'))">Minta revisi</button></div></div>`).join('')
+      : '<div class="card empty">Tidak ada dokumen yang menunggu telaah.</div>');
+}
+async function vMonev() {
+  const m = await api('monev'), t = m.status, tot = t.Diajukan + t.Disetujui + t['Perlu revisi'];
+  const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+  const lengkap = m.kepatuhan.filter(k => k.RPS && k['Kontrak Kuliah'] && k['Bahan Ajar']).length;
+  const kat = m.kategori.map(k => { const s = k.Diajukan + k.Disetujui + k['Perlu revisi'];
+    return `<tr><td>${esc(k.nama)}</td><td>${s}</td><td>${k.Diajukan}</td><td>${k['Perlu revisi']}</td><td>${k.Disetujui}</td>
+    <td><div class="bar" title="${pct(k.Disetujui, s)}% disetujui"><i style="width:${pct(k.Disetujui, s)}%"></i></div></td></tr>`; }).join('');
+  const kep = m.kepatuhan.length ? `<p class="sub">${lengkap} dari ${m.kepatuhan.length} mata kuliah sudah memiliki RPS, kontrak kuliah, dan bahan ajar.</p>
+    <div class="wrap"><table><tr><th>Mata kuliah</th><th>Dosen</th><th>RPS</th><th>Kontrak</th><th>Bahan ajar</th></tr>
+    ${m.kepatuhan.map(k => `<tr><td><b>${esc(k.nama)}</b><div class="mut">${esc(k.kode)}, ${esc(k.prodi)}</div></td><td>${esc(k.dosen)}</td>
+    <td>${chip(k.RPS)}</td><td>${chip(k['Kontrak Kuliah'])}</td><td>${chip(k['Bahan Ajar'])}</td></tr>`).join('')}</table></div>`
+    : '<p class="empty">Isi tab MataKuliah di Google Sheet untuk melihat kepatuhan per mata kuliah.</p>';
+  return `<h2>Monev dokumen</h2><p class="sub">Ringkasan semester ${esc(m.semester)}.</p>
+    <div class="stats"><div class="stat"><b>${tot}</b><span>Dokumen masuk</span></div>
+    <div class="stat a"><b>${t.Diajukan}</b><span>Menunggu telaah</span></div>
+    <div class="stat o"><b>${pct(t.Disetujui, tot)}%</b><span>Disetujui (${t.Disetujui} dokumen)</span></div>
+    <div class="stat r"><b>${t['Perlu revisi']}</b><span>Perlu revisi</span></div></div>
+    <div class="card"><h3>Per kategori dokumen</h3><div class="wrap"><table><tr><th>Kategori</th><th>Masuk</th><th>Menunggu</th><th>Revisi</th><th>Disetujui</th><th>Progres</th></tr>${kat}</table></div></div>
+    <div class="card"><h3>Kepatuhan per mata kuliah</h3>${kep}</div>`;
+}
+async function render() {
+  if (!S.cfg) S.cfg = await api('config');
+  if (!S.user) return viewAuth();
+  const r = S.user.role, v = [['dokumen', JUDUL[r]]];
+  if (r !== 'dosen') v.push(['telaah', 'Telaah'], ['monev', 'Monev']);
+  const nav = v.map(([k, t]) => `<button class="${S.view === k ? 'on' : ''}" onclick="go('${k}')">${t}</button>`).join('')
+    + `<span class="who">${esc(S.user.nama)} (${r})</span><button class="out" onclick="keluar()">Keluar</button>`;
+  $('#app').innerHTML = head(nav) + '<main><p class="sub">Memuat...</p></main>';
+  try { $('main').innerHTML = await ({ dokumen: vDokumen, telaah: vTelaah, monev: vMonev }[S.view])(); }
+  catch (e) { if (S.user) $('main').innerHTML = `<div class="card red"><b>Gagal memuat data.</b><p>${esc(e.message)}</p></div>`; }
+}
+if (API_URL.indexOf('GANTI') === 0) {
+  $('#app').innerHTML = head() + '<main><div class="card red"><b>Alamat backend belum diatur.</b><p>Ganti nilai API_URL di index.html dengan URL web app Apps Script (lihat README).</p></div></main>';
+} else run(render);
+</script>
+</body>
+</html>
