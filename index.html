@@ -136,6 +136,30 @@ async function putus(id, status) {
 }
 
 // ---------- tampilan ----------
+
+async function vDashboard() {
+  const r=S.user.role, docs=await api('dokumen'), total=docs.length;
+  const count=s=>docs.filter(d=>d.status===s).length, approved=count('Disetujui'), pending=count('Diajukan'), revise=count('Perlu revisi');
+  const pct=(a,b)=>b?Math.round(a*100/b):0;
+  let courseInfo='';
+  if(r!=='dosen'){try{const m=await api('monev');const full=(m.kepatuhan||[]).filter(k=>k.RPS&&k['Kontrak Kuliah']&&k['Bahan Ajar']).length;courseInfo='<div class="stat"><b>'+full+'/'+(m.kepatuhan||[]).length+'</b><span>Mata kuliah lengkap</span></div>';}catch(e){}}
+  const cats={};docs.forEach(d=>cats[d.kategori]=(cats[d.kategori]||0)+1);
+  const rows=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<tr><td>'+esc(k)+'</td><td>'+n+'</td><td><div class="bar"><i style="width:'+pct(n,total)+'%"></i></div></td><td>'+pct(n,total)+'%</td></tr>').join('');
+  const latest=docs.slice().sort((a,b)=>new Date(b.diperbarui||0)-new Date(a.diperbarui||0)).slice(0,6);
+  return '<h2>Dashboard</h2><p class="sub">Selamat datang, '+esc(S.user.nama)+'. Ringkasan pengendalian dokumen semester '+esc(S.cfg.semester)+'.</p>'+
+    '<div class="stats"><div class="stat"><b>'+total+'</b><span>Total dokumen</span></div><div class="stat a"><b>'+pending+'</b><span>Menunggu telaah</span></div><div class="stat o"><b>'+approved+'</b><span>Dokumen disetujui</span></div><div class="stat r"><b>'+revise+'</b><span>Perlu perbaikan</span></div>'+courseInfo+'</div>'+
+    '<div class="card"><h3>Ringkasan status dokumen</h3><div class="grid"><div><div class="row"><b>Disetujui</b><b>'+pct(approved,total)+'%</b></div><div class="bar"><i style="width:'+pct(approved,total)+'%"></i></div></div><div><div class="row"><b>Menunggu telaah</b><b>'+pct(pending,total)+'%</b></div><div class="bar"><i style="width:'+pct(pending,total)+'%;background:#d69a22"></i></div></div><div><div class="row"><b>Perlu revisi</b><b>'+pct(revise,total)+'%</b></div><div class="bar"><i style="width:'+pct(revise,total)+'%;background:#dc5252"></i></div></div></div></div>'+
+    '<div class="card"><h3>Dokumen berdasarkan kategori</h3>'+(rows?'<div class="wrap"><table><tr><th>Kategori</th><th>Jumlah</th><th>Proporsi</th><th></th></tr>'+rows+'</table></div>':'<p class="empty">Belum ada data dokumen.</p>')+'</div>'+
+    '<div class="card"><div class="row"><h3>Dokumen terbaru</h3><button class="ghost" onclick="go(\'dokumen\')">Lihat semua dokumen</button></div>'+(latest.length?'<div class="wrap"><table><tr><th>Dokumen</th><th>Kategori</th><th>Program studi</th><th>Status</th><th>Pembaruan</th></tr>'+latest.map(d=>'<tr><td><b>'+esc(d.judul)+'</b><div class="mut">'+esc(d.nama||'')+'</div></td><td>'+esc(d.kategori)+'</td><td>'+esc(d.prodi||'-')+'</td><td>'+chip(d.status)+'</td><td>'+tgl(d.diperbarui)+'</td></tr>').join('')+'</table></div>':'<p class="empty">Belum ada dokumen yang tercatat.</p>')+'</div>';
+}
+async function vMataKuliah() {
+  const mk=await api('matkul');
+  return '<h2>Data Mata Kuliah</h2><p class="sub">Daftar mata kuliah yang terdaftar pada sistem.</p><div class="stats"><div class="stat"><b>'+mk.length+'</b><span>Total mata kuliah</span></div><div class="stat a"><b>'+new Set(mk.map(x=>x.prodi)).size+'</b><span>Program studi</span></div></div><div class="card"><div class="row"><h3>Daftar mata kuliah</h3><span class="mut">Sumber: Google Sheets · MataKuliah</span></div>'+(mk.length?'<div class="wrap"><table><tr><th>No.</th><th>Kode</th><th>Nama mata kuliah</th><th>Program studi</th></tr>'+mk.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(x.kode)+'</b></td><td>'+esc(x.nama)+'</td><td>'+esc(x.prodi)+'</td></tr>').join('')+'</table></div>':'<p class="empty">Data mata kuliah belum tersedia. Isi tab MataKuliah pada Google Sheets.</p>')+'</div>';
+}
+async function vPengguna() {
+  return '<h2>Manajemen Pengguna</h2><p class="sub">Pengelolaan akun dan hak akses aplikasi.</p><div class="card"><h3>Pengaturan akun pengguna</h3><p>Backend saat ini belum menyediakan API untuk menampilkan daftar pengguna, mengubah peran, atau mengaktifkan dan menonaktifkan akun melalui aplikasi.</p><div class="note">Untuk saat ini, pengaturan peran dilakukan melalui tab <b>Users</b> pada Google Sheets. Agar menu ini dapat berfungsi penuh, backend Google Apps Script perlu ditambahkan endpoint khusus manajemen pengguna.</div></div>';
+}
+
 async function vDokumen() {
   const r = S.user.role;
   const [docs, mk] = await Promise.all([api('dokumen'), r === 'dosen' ? api('matkul') : []]);
@@ -204,13 +228,17 @@ async function vMonev() {
 async function render() {
   if (!S.cfg) S.cfg = await api('config');
   if (!S.user) return viewAuth();
-  const r = S.user.role, v = [['dokumen', JUDUL[r]]];
-  if (r !== 'dosen') v.push(['telaah', 'Telaah'], ['monev', 'Monev']);
-  const nav = v.map(([k, t]) => `<button class="${S.view === k ? 'on' : ''}" onclick="go('${k}')">${t}</button>`).join('')
-    + `<span class="who">${esc(S.user.nama)} (${r})</span><button class="out" onclick="keluar()">Keluar</button>`;
-  $('#app').innerHTML = head(nav) + '<main><p class="sub">Memuat...</p></main>';
-  try { $('main').innerHTML = await ({ dokumen: vDokumen, telaah: vTelaah, monev: vMonev }[S.view])(); }
-  catch (e) { if (S.user) $('main').innerHTML = `<div class="card red"><b>Gagal memuat data.</b><p>${esc(e.message)}</p></div>`; }
+  const r = S.user.role;
+  const v = [['dashboard','Dashboard'],['dokumen','Manajemen Dokumen'],['matkul','Data Mata Kuliah']];
+  if (r !== 'dosen') v.push(['monev','Monitoring dan Evaluasi']);
+  if (r === 'kajur') v.push(['pengguna','Manajemen Pengguna']);
+  const nav = v.map(([k,t]) => `<button class="${S.view===k?'on':''}" onclick="go('${k}')">${t}</button>`).join('')
+    + `<span class="who">${esc(S.user.nama)} · ${esc(r)}</span><button class="out" onclick="keluar()">Keluar</button>`;
+  $('#app').innerHTML = head(nav) + '<main><p class="sub">Memuat data...</p></main>';
+  const pages = {dashboard:vDashboard,dokumen:vDokumen,matkul:vMataKuliah,monev:vMonev,pengguna:vPengguna};
+  if (!pages[S.view] || !v.some(x=>x[0]===S.view)) S.view='dashboard';
+  try { $('main').innerHTML = await pages[S.view](); }
+  catch(e) { if(S.user) $('main').innerHTML = `<div class="card red"><h3>Gagal memuat data</h3><p>${esc(e.message)}</p><button class="ghost" onclick="render()">Coba lagi</button></div>`; }
 }
 if (API_URL.indexOf('GANTI') === 0) {
   $('#app').innerHTML = head() + '<main><div class="card red"><b>Alamat backend belum diatur.</b><p>Ganti nilai API_URL di index.html dengan URL web app Apps Script (lihat README).</p></div></main>';
