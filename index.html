@@ -3,246 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pengendalian Dokumen Jurusan</title>
+<title>Monev Dokumen Jurusan Farmasi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#142b4a;--navy2:#1d3b60;--blue:#2563eb;--ink:#172b45;--mut:#64748b;--bg:#f3f6fb;--line:#e2e8f0;--red:#dc5252;--amb:#d69a22;--ok:#198754;--shadow:0 8px 26px rgba(20,43,74,.07)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:14px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:18px clamp(18px,4vw,42px);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;box-shadow:0 5px 22px rgba(20,43,74,.13);border-bottom:3px solid #d6ad52}
-header>div{display:flex;align-items:center;gap:13px}header>div:before{content:"F";display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#fff;color:var(--navy);font-weight:800;font-size:22px}
-header h1{margin:0;font-size:16px;font-weight:800;line-height:1.3}header small{display:block;opacity:.78;font-size:11px;margin-top:3px}
-nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}nav button{background:transparent;border:1px solid transparent;color:#e6eef9;font:inherit;font-size:12px;font-weight:700;padding:9px 13px;border-radius:9px;cursor:pointer;transition:.18s}nav button:hover{background:#ffffff18;color:#fff}nav button.on{background:#fff;color:var(--navy);box-shadow:0 3px 10px #061a3328}nav .who{font-size:12px;color:#e5edf8;margin:0 8px;padding:7px 10px;border-left:1px solid #ffffff35}nav .out{border:1px solid #ffffff60}
-main{max-width:1240px;margin:0 auto;padding:34px clamp(16px,3vw,34px) 76px}
-h2{font-size:clamp(24px,3vw,30px);margin:0 0 5px;font-weight:800;letter-spacing:-.7px;color:var(--navy)}h2:before{content:"";display:inline-block;width:5px;height:25px;border-radius:8px;background:var(--blue);margin-right:11px;vertical-align:-3px}h3{margin:0 0 14px;font-size:16px;color:var(--navy);font-weight:800}
-.sub,.mut{color:var(--mut)}.sub{margin:0 0 22px;font-size:13px}.mut{font-size:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}.card:before{content:"";display:block;width:34px;height:3px;background:var(--blue);border-radius:8px;margin:-22px 0 18px}.card.red{border-color:#f3d2d2;background:#fffdfd}.card.red:before{background:var(--red)}.empty{color:var(--mut);text-align:center;padding:22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:22px 0}.stat{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px 20px;box-shadow:var(--shadow);overflow:hidden}.stat:after{content:"";position:absolute;right:-18px;top:-22px;width:84px;height:84px;border-radius:50%;background:#2563eb0d}.stat b{display:block;font-size:31px;line-height:1.2;color:var(--navy);font-weight:800;letter-spacing:-1px}.stat span{display:block;color:var(--mut);font-size:12px;font-weight:600;margin-top:7px}.stat:first-child{border-left:4px solid var(--blue)}.stat.a{border-left:4px solid var(--amb)}.stat.o{border-left:4px solid var(--ok)}.stat.r{border-left:4px solid var(--red)}
-label{display:block;font-weight:700;font-size:12px;color:#334761}input,select,textarea{width:100%;padding:11px 13px;border:1px solid #d8e1ec;border-radius:10px;font:inherit;margin-top:6px;background:#fff;color:var(--ink);transition:border .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb16;outline:0}input[type=file]{padding:8px;background:#f8faff}textarea{min-height:82px;margin:12px 0;resize:vertical}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:17px}
-button{font:inherit;font-size:13px;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 17px;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}button:hover{background:#1d4ed8;box-shadow:0 4px 12px #2563eb2c;transform:translateY(-1px)}button:disabled{opacity:.6;cursor:wait;transform:none}button.ghost{background:#fff;color:var(--blue);border:1px solid #cbdaf5;box-shadow:none}button.ghost:hover{background:#eff6ff}button.warn{background:var(--red)}button.warn:hover{background:#c43d3d}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d6ad52;outline-offset:2px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px;background:#fff}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #edf1f6;vertical-align:middle}th{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.45px;background:#f7f9fc;font-weight:800}tr:last-child td{border-bottom:0}table tr:hover td{background:#fbfdff}
-.chip{display:inline-block;padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;background:#fff4d9;color:#9a6700;white-space:nowrap}.chip.ok{background:#e0f5e9;color:#167044}.chip.rev{background:#ffebeb;color:#b93838}.chip.no{background:#edf1f5;color:#64748b}
-.note{border-left:4px solid var(--red);background:#fff2f1;padding:10px 13px;border-radius:0 9px 9px 0;margin:10px 0;color:#813b3b;font-size:12px}.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.bar{height:8px;border-radius:9px;background:#e8edf5;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:9px}
-.auth{max-width:460px;margin:38px auto;padding:28px}.auth:before{margin:-28px 0 22px;width:48px}.tabs{display:flex;gap:7px;margin-bottom:18px;padding:5px;background:#f1f5fb;border-radius:12px}.tabs button{background:transparent;color:#52647d;border:0;flex:1;box-shadow:none}.tabs button.on{background:var(--navy);color:#fff;box-shadow:0 3px 8px #142b4a24}.auth form{display:grid;gap:14px}.auth>p{background:#f4f7fc;border-radius:9px;padding:11px 13px;margin:17px 0 0}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;box-shadow:0 8px 28px #142b4a30;z-index:20}#toast.show{opacity:1}#toast.err{background:var(--red)}
-@media(max-width:760px){header{padding:15px 16px;align-items:flex-start}header>div{width:100%}nav{width:100%;gap:5px}nav button{padding:8px 10px;font-size:11px}nav .who{order:5;width:100%;margin:4px 0 0;border-left:0;padding:5px 0}main{padding-top:25px}.card{padding:17px}.card:before{margin:-17px 0 15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:15px}.stat b{font-size:26px}.auth{margin:18px auto}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat span{font-size:11px}}
+:root{--navy:#142b4a;--navy2:#203e63;--blue:#2563eb;--ink:#1d2d44;--muted:#64748b;--bg:#f3f6fb;--line:#e2e8f0;--green:#16834b;--red:#c83e45;--amber:#a66b08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 'Plus Jakarta Sans',sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;cursor:pointer}button:hover{filter:brightness(.94)}button:disabled{opacity:.6;cursor:wait}.ghost{background:white;color:var(--blue);border:1px solid #cbd8eb}.danger{background:#c83e45}.layout{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:270px;background:linear-gradient(180deg,var(--navy),#0e2038);color:white;padding:23px 16px;overflow:auto;z-index:5}.brand{padding:4px 10px 24px;border-bottom:1px solid #ffffff25}.brand strong{display:block;font-size:17px;line-height:1.35}.brand small{display:block;color:#b9c9dc;margin-top:7px;font-size:11px}.nav-label{color:#93a9c4;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800;padding:22px 11px 8px}.nav button{width:100%;text-align:left;background:transparent;color:#d8e4f2;padding:11px 12px;margin:2px 0;font-size:12px;font-weight:600;display:flex;gap:10px;align-items:center}.nav button.active,.nav button:hover{background:#ffffff18;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}.side-user{border-top:1px solid #ffffff25;margin-top:22px;padding:17px 10px 5px;font-size:11px;color:#c8d5e5}.side-user b{display:block;color:white;font-size:12px}.side-user button{margin-top:12px;width:100%;background:#ffffff16;border:1px solid #ffffff35}.main{margin-left:270px;min-height:100vh}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:3}.topbar strong{color:var(--navy)}.content{max-width:1400px;margin:auto;padding:30px}.page-title{font-size:25px;color:var(--navy);font-weight:800;margin:0}.subtitle{color:var(--muted);font-size:12px;margin:5px 0 22px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:17px;box-shadow:0 5px 20px #142b4a08}.card h3{font-size:15px;color:var(--navy);margin:0 0 14px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px;margin:18px 0}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:17px}.stat b{font-size:29px;color:var(--navy);display:block;line-height:1.2}.stat span{font-size:11px;color:var(--muted);font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.field{display:block;font-size:12px;font-weight:700;color:#3b4d65;margin-bottom:12px}.field input,.field select,.field textarea{display:block;width:100%;margin-top:6px;border:1px solid #d5deea;border-radius:9px;padding:10px;background:white;color:var(--ink)}.field input[type=file]{background:#f8faff}.field textarea{min-height:85px}.muted{color:var(--muted);font-size:11px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:680px;font-size:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid #edf1f6;vertical-align:middle}th{background:#f7f9fc;color:#617189;text-transform:uppercase;font-size:10px;letter-spacing:.5px}tr:last-child td{border:0}.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800;background:#eef2f7;color:#536174}.pill.green{background:#e1f5e9;color:#137243}.pill.red{background:#ffebeb;color:#b8323b}.pill.amber{background:#fff2d6;color:#946008}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:11px;padding:7px 10px}.note{background:#fff5e5;border-left:3px solid #e1a32d;padding:10px 12px;border-radius:6px;font-size:11px;margin:10px 0}.login-wrap{max-width:480px;margin:7vh auto;padding:0 16px}.login-card{background:white;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 15px 50px #142b4a14}.login-card h1{font-size:23px;color:var(--navy);margin:0}.login-card p{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:8px;margin:20px 0}.tabs button{flex:1;background:#edf2f8;color:var(--navy)}.tabs button.active{background:var(--navy);color:white}.hidden{display:none!important}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:10px;z-index:20;opacity:0;pointer-events:none;transition:.2s;max-width:90vw}#toast.show{opacity:1}#toast.error{background:#b8323b}.hamb{display:none;background:transparent;color:var(--navy);font-size:22px;padding:4px 10px}.empty{text-align:center;color:var(--muted);padding:24px}.history{border-left:2px solid #dce6f3;padding-left:15px;margin:12px 0}.history-item{padding:8px 0;border-bottom:1px solid #edf1f6}
+@media(max-width:850px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.hamb{display:inline-block}.topbar{padding:0 15px}.content{padding:20px 14px}.page-title{font-size:22px}}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="app"></div><div id="toast" role="status"></div>
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbyFiU9VD-JYRhPVrVRwxx_mzsiIMXUaFjdHTcYHzWEMfagR_cD2Jj4b-z8-TZ7Q43kZWg/exec';   // URL /exec dari Apps Script
-const BRAND = { judul: 'Pengendalian Dokumen', sub: 'Jurusan Farmasi · Politeknik Kesehatan Kemenkes Makassar' };
-
-const S = { token: sessionStorage.getItem('t'), user: JSON.parse(sessionStorage.getItem('u') || 'null'), cfg: null, view: 'dokumen' };
-const $ = s => document.querySelector(s);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const tgl = s => s ? new Date(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
-const run = f => Promise.resolve().then(f).catch(e => toast(e.message, 1));
-const JUDUL = { dosen: 'Dokumen Saya', kaprodi: 'Dokumen Prodi', kajur: 'Semua Dokumen' };
-
-function toast(m, err) {
-  const t = $('#toast'); t.textContent = m; t.className = 'show' + (err ? ' err' : '');
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.className = '', 4500);
+const API_URL='https://script.google.com/macros/s/AKfycby0Y5vS6OHvyznu4F2FqcGkUaoqlS2ID8So02UmEOFGy0mapAn7yFT0F_5cDW_Vmv0k_g/exec';
+const S={token:sessionStorage.getItem('monev_token'),user:JSON.parse(sessionStorage.getItem('monev_user')||'null'),cfg:null,view:'dashboard'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=s=>s?new Date(s).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'-';
+function toast(m,error){const t=$('#toast');t.textContent=m;t.className='show'+(error?' error':'');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.className='',4200)}
+async function api(aksi,data={}){const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(Object.assign({aksi,token:S.token},data))});const j=await r.json();if(!j.ok)throw new Error(j.pesan||'Terjadi kesalahan');return j.data}
+function run(fn){Promise.resolve().then(fn).catch(e=>toast(e.message,true))}
+function setSession(r){S.token=r.token;S.user=r.user;sessionStorage.setItem('monev_token',r.token);sessionStorage.setItem('monev_user',JSON.stringify(r.user));S.view='dashboard';render()}
+function logout(){if(S.token)api('keluar').catch(()=>{});sessionStorage.removeItem('monev_token');sessionStorage.removeItem('monev_user');S.token=null;S.user=null;render()}
+function badge(s){if(!s||s==='Belum')return '<span class="pill">Belum</span>';if(s==='Disetujui')return '<span class="pill green">Disetujui</span>';if(s==='Perlu Revisi')return '<span class="pill red">Perlu Revisi</span>';if(s==='Diajukan')return '<span class="pill amber">Menunggu Verifikasi</span>';return '<span class="pill">'+esc(s)+'</span>'}
+function categoryIcon(k){return k==='RPS'?'▤':k==='Bahan Ajar/Modul'?'▣':'◈'}
+function loginView(){const p=S.cfg.prodi.map(x=>`<option>${esc(x)}</option>`).join('');$('#app').innerHTML=`<div class="login-wrap"><div class="login-card"><h1>Monev Dokumen Jurusan Farmasi</h1><p>Poltekkes Kemenkes Makassar · Sistem Monitoring dan Evaluasi Dokumen</p><div class="tabs"><button id="tabLogin" class="active" onclick="authTab('login')">Masuk</button><button id="tabRegister" onclick="authTab('register')">Daftar</button></div>
+<form id="loginForm" onsubmit="loginSubmit(event)"><label class="field">Email<input name="email" type="email" required></label><label class="field">Kata sandi<input name="password" type="password" required></label><button>Masuk</button></form>
+<form id="registerForm" class="hidden" onsubmit="registerSubmit(event)"><label class="field">Nama lengkap<input name="nama" required></label><label class="field">Email institusi<input name="email" type="email" required></label><label class="field">NIDN/NIP<input name="nidn"></label><label class="field">Program studi<select name="prodi">${p}</select></label><label class="field">Kata sandi (minimal 8 karakter)<input name="password" type="password" minlength="8" required></label><button>Daftar dan kirim OTP</button></form>
+<form id="otpForm" class="hidden" onsubmit="otpSubmit(event)"><p>Masukkan kode OTP yang dikirim ke email Anda.</p><label class="field">Email<input name="email" type="email" required></label><label class="field">Kode OTP<input name="otp" inputmode="numeric" minlength="6" maxlength="6" required></label><button>Verifikasi OTP</button><button type="button" class="ghost" onclick="resendOtp()">Kirim ulang OTP</button></form>
+<div class="note">Akun Kajur dan Kaprodi akan aktif setelah email diverifikasi dan PJ Mutu menyetujui peran akun. Email PJ Mutu utama: dwisyahfitra@poltekkes-mks.ac.id.</div></div></div>`}
+function authTab(which){$('#loginForm').classList.toggle('hidden',which!=='login');$('#registerForm').classList.toggle('hidden',which!=='register');$('#otpForm').classList.add('hidden');$('#tabLogin').classList.toggle('active',which==='login');$('#tabRegister').classList.toggle('active',which==='register')}
+async function loginSubmit(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));try{setSession(await api('masuk',d))}catch(x){toast(x.message,true)}}
+async function registerSubmit(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));try{const r=await api('daftar',d);$('#registerForm').classList.add('hidden');$('#loginForm').classList.add('hidden');$('#otpForm').classList.remove('hidden');$('#otpForm').elements.email.value=d.email;toast(r.pesan)}catch(x){toast(x.message,true)}}
+async function otpSubmit(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));try{const r=await api('verifikasiOtp',d);if(r.aktif)setSession(r);else{toast(r.pesan);authTab('login')}}catch(x){toast(x.message,true)}}
+async function resendOtp(){const email=$('#otpForm').elements.email.value;try{const r=await api('kirimOtp',{email});toast(r.pesan)}catch(e){toast(e.message,true)}}
+function shell(){const nav=[['dashboard','▦','Dashboard'],['RPS','▤','Monev RPS'],['Bahan Ajar/Modul','▣','Monev Bahan Ajar/Modul'],['Integrasi Hasil Penelitian dan Pengmas','◈','Monev Integrasi Penelitian/Pengmas']];const reviewer=['pj_mutu','kajur','kaprodi','kaprodi_d3','kaprodi_d4'].includes(S.user.role);$('#app').innerHTML=`<div class="layout"><aside class="sidebar" id="sidebar"><div class="brand"><strong>Monev Dokumen<br>Jurusan Farmasi</strong><small>Poltekkes Kemenkes Makassar</small></div><div class="nav-label">Menu utama</div><nav class="nav">${nav.map(([k,i,t])=>`<button class="${S.view===k?'active':''}" onclick="go('${esc(k)}')"><span class="ico">${i}</span>${t}</button>`).join('')}${reviewer?`<div class="nav-label">Verifikasi & pelaporan</div><button class="${S.view==='review'?'active':''}" onclick="go('review')"><span class="ico">✓</span>Antrean Verifikasi</button><button class="${S.view==='report'?'active':''}" onclick="go('report')"><span class="ico">▥</span>Laporan Monev</button>`:''}${S.user.role==='pj_mutu'?`<div class="nav-label">Administrasi PJ Mutu</div><button class="${S.view==='deadline'?'active':''}" onclick="go('deadline')"><span class="ico">◷</span>Pengaturan Deadline</button><button class="${S.view==='users'?'active':''}" onclick="go('users')"><span class="ico">♙</span>Verifikasi Pengguna</button>`:''}</nav><div class="side-user"><b>${esc(S.user.nama)}</b>${esc(S.user.email)}<br>${esc(S.user.role)}<button onclick="logout()">Keluar</button></div></aside><section class="main"><div class="topbar"><div><button class="hamb" onclick="$('#sidebar').classList.toggle('open')">☰</button> <strong>Monev Dokumen Jurusan Farmasi</strong></div><span class="muted">${esc(S.cfg.semester)}</span></div><main class="content" id="page">Memuat...</main></section></div>`}
+function go(v){S.view=v;render()}
+async function render(){if(!S.cfg){try{S.cfg=await api('config')}catch(e){$('#app').innerHTML='Backend belum dapat diakses: '+esc(e.message);return}}if(!S.user){loginView();return}shell();try{const pages={dashboard:dashboardPage,RPS:()=>categoryPage('RPS'), 'Bahan Ajar/Modul':()=>categoryPage('Bahan Ajar/Modul'),'Integrasi Hasil Penelitian dan Pengmas':()=>categoryPage('Integrasi Hasil Penelitian dan Pengmas'),review:reviewPage,report:reportPage,deadline:deadlinePage,users:usersPage};$('#page').innerHTML=await (pages[S.view]||dashboardPage)()}catch(e){$('#page').innerHTML=`<div class="card"><h3>Gagal memuat halaman</h3>${esc(e.message)}<p><button class="ghost" onclick="render()">Coba lagi</button></p></div>`}}
+async function dashboardPage(){const docs=await api('dokumen');const mine=docs.length;const pending=docs.filter(d=>d.status==='Diajukan').length;const approved=docs.filter(d=>d.status==='Disetujui').length;const revision=docs.filter(d=>d.status==='Perlu Revisi').length;const late=docs.filter(d=>d.terlambat===true||String(d.terlambat)==='true').length;return `<h1 class="page-title">Dashboard</h1><p class="subtitle">Ringkasan monitoring dan evaluasi dokumen semester ${esc(S.cfg.semester)}.</p><div class="stats"><div class="stat"><b>${mine}</b><span>Total dokumen terlihat</span></div><div class="stat"><b>${pending}</b><span>Menunggu verifikasi</span></div><div class="stat"><b>${approved}</b><span>Disetujui</span></div><div class="stat"><b>${revision}</b><span>Perlu revisi</span></div><div class="stat"><b>${late}</b><span>Terlambat</span></div></div><div class="card"><h3>Ringkasan per jenis dokumen</h3><div class="grid">${S.cfg.kategori.map(k=>{const n=docs.filter(d=>d.kategori===k).length;return `<div class="card"><b>${categoryIcon(k)} ${esc(k)}</b><div style="font-size:28px;font-weight:800;color:#142b4a">${n}</div><button class="ghost" onclick="go('${esc(k)}')">Buka Monev</button></div>`}).join('')}</div></div><div class="card"><h3>Dokumen terbaru</h3>${docTable(docs.slice(0,10),false)}</div>`}
+function docTable(docs,reviewMode){if(!docs.length)return '<div class="empty">Belum ada dokumen pada kategori ini.</div>';return `<div class="table-wrap"><table><thead><tr><th>Dokumen</th><th>Pemilik</th><th>Prodi</th><th>Versi</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody>${docs.map(d=>`<tr><td><b>${esc(d.judul)}</b><div class="muted">${esc(d.kategori)} ${d.mk?'· '+esc(d.mk):''}</div></td><td>${esc(d.nama)}</td><td>${esc(d.prodi)}</td><td><b>${esc(d.labelVersi||('R'+d.versi))}</b></td><td>${badge(d.status)}${d.terlambat?'<br><span class="pill red">Terlambat</span>':''}</td><td>${date(d.diperbarui)}</td><td><div class="actions"><button class="ghost" onclick="downloadDoc('${esc(d.id)}','utama')">File utama</button>${d.namaFileIntegrasi?`<button class="ghost" onclick="downloadDoc('${esc(d.id)}','integrasi')">Integrasi</button>`:''}${reviewMode&&d.bisaTelaah?`<button onclick="go('review')">Telaah</button>`:''}<button class="ghost" onclick="showHistory('${esc(d.id)}')">Riwayat</button>${S.user.role==='dosen'&&d.status==='Perlu Revisi'&&d.email.toLowerCase()===S.user.email.toLowerCase()?`<button onclick="revisionUpload('${esc(d.id)}','${esc(d.kategori)}')">Kirim R1/revisi</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`}
+async function categoryPage(category){const docs=(await api('dokumen')).filter(d=>d.kategori===category);const own=S.user.role==='dosen';const deadline=(S.cfg.deadlines||[]).find(x=>x.kategori===category)?.batasWaktu||docs[0]?.deadline||'';const upload=own?`<div class="card"><h3>Unggah ${esc(category)}</h3><form onsubmit="uploadSubmit(event,'${esc(category)}')"><div class="grid"><label class="field">Judul dokumen<input name="judul" required placeholder="Masukkan judul dokumen"></label><label class="field">Kode mata kuliah (jika ada)<input name="mk" placeholder="Kode mata kuliah"></label><label class="field">Program studi<input value="${esc(S.user.prodi)}" disabled></label><label class="field">File dokumen (maks. ${S.cfg.maksMB} MB)<input type="file" name="file" required></label>${category==='Bahan Ajar/Modul'?`<label class="field">File Integrasi Hasil Penelitian/Pengmas (opsional)<input type="file" name="integrasi"><span class="muted">File tambahan disimpan terpisah dari modul/bahan ajar utama.</span></label>`:''}</div><button>Unggah dan kirim untuk verifikasi</button></form></div>`:'';return `<h1 class="page-title">Monev ${esc(category)}</h1><p class="subtitle">Unggah, verifikasi, dan pantau tindak lanjut dokumen ${esc(category)}.</p>${deadline?`<div class="note">Batas pengumpulan: <b>${date(deadline)}</b></div>`:'<div class="note">Deadline belum ditetapkan oleh PJ Mutu Jurusan.</div>'}${upload}<div class="card"><h3>Daftar dokumen · ${docs.length} berkas</h3>${docTable(docs,false)}</div>`}
+const readFile=f=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(f)});
+async function uploadSubmit(e,category){e.preventDefault();const form=e.target;const btn=form.querySelector('button[type="submit"],button');btn.disabled=true;try{const file=form.elements.file.files[0];if(!file)throw new Error('Pilih file utama terlebih dahulu.');if(file.size>S.cfg.maksMB*1048576)throw new Error('Ukuran file utama melebihi batas.');const data={kategori:category,judul:form.elements.judul.value,mk:form.elements.mk.value,namaFile:file.name,mime:file.type||'application/octet-stream',b64:await readFile(file)};const extra=form.elements.integrasi?.files[0];if(extra){if(extra.size>S.cfg.maksMB*1048576)throw new Error('Ukuran file integrasi melebihi batas.');data.namaFileIntegrasi=extra.name;data.mimeIntegrasi=extra.type||'application/octet-stream';data.b64Integrasi=await readFile(extra)}const result=await api('unggah',data);toast('Dokumen berhasil dikirim. Versi: '+result.labelVersi);await render()}catch(x){toast(x.message,true)}finally{btn.disabled=false}}
+async function revisionUpload(id,category){
+  const main=document.createElement('input');main.type='file';main.accept='*/*';
+  main.onchange=async()=>{
+    const f=main.files[0];if(!f)return;
+    try{
+      if(f.size>S.cfg.maksMB*1048576)throw new Error('Ukuran file melebihi batas.');
+      const data={id:id,namaFile:f.name,mime:f.type||'application/octet-stream',b64:await readFile(f)};
+      if(category==='Bahan Ajar/Modul'){
+        const add=confirm('Apakah Anda juga ingin mengganti/menambahkan File Integrasi Penelitian/Pengmas?\\nPilih OK untuk memilih file integrasi, atau Cancel untuk mempertahankan lampiran sebelumnya.');
+        if(add){
+          const extra=document.createElement('input');extra.type='file';extra.accept='*/*';
+          extra.onchange=async()=>{
+            const ef=extra.files[0];if(!ef)return;
+            if(ef.size>S.cfg.maksMB*1048576){toast('Ukuran file integrasi melebihi batas.',true);return}
+            data.namaFileIntegrasi=ef.name;data.mimeIntegrasi=ef.type||'application/octet-stream';data.b64Integrasi=await readFile(ef);
+            await submitRevision(data);
+          };
+          extra.click();return;
+        }
+      }
+      await submitRevision(data);
+    }catch(e){toast(e.message,true)}
+  };
+  main.click();
 }
-async function api(aksi, d) {
-  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ aksi, token: S.token }, d)) });
-  const j = await r.json();
-  if (!j.ok) { if (/sesi/i.test(j.pesan)) keluar(true); throw new Error(j.pesan); }
-  return j.data;
+async function submitRevision(data){
+  try{const r=await api('unggah',data);toast('Revisi berhasil dikirim dengan label '+r.labelVersi);await render()}
+  catch(e){toast(e.message,true)}
 }
-const chip = s => s ? `<span class="chip ${s === 'Disetujui' ? 'ok' : s === 'Perlu revisi' ? 'rev' : ''}">${esc(s)}</span>` : '<span class="chip no">Belum</span>';
-
-// ---------- sesi ----------
-function setSesi(r) {
-  S.token = r.token; S.user = r.user;
-  sessionStorage.setItem('t', r.token); sessionStorage.setItem('u', JSON.stringify(r.user));
-  S.view = 'dokumen'; render();
-}
-function keluar(diam) {
-  if (!diam && S.token) api('keluar').catch(() => 0);
-  sessionStorage.clear(); S.token = null; S.user = null; render();
-}
-function head(isi) {
-  return `<header><div><h1>${BRAND.judul}</h1><small>${BRAND.sub}</small></div><nav>${isi || ''}</nav></header>`;
-}
-function go(v) { S.view = v; render(); }
-
-// ---------- masuk / daftar ----------
-function viewAuth() {
-  const prodi = S.cfg.prodi.map(p => `<option>${esc(p)}</option>`).join('');
-  $('#app').innerHTML = head() + `<main><div class="card auth">
-    <div class="tabs"><button id="t1" class="on" onclick="tabAuth(1)">Masuk</button><button id="t2" onclick="tabAuth(2)">Daftar dosen</button></div>
-    <form id="f1" onsubmit="kirimAuth(event,'masuk')">
-      <label>Email<input name="email" type="email" required autocomplete="username"></label>
-      <label>Kata sandi<input name="password" type="password" required autocomplete="current-password"></label>
-      <button>Masuk</button></form>
-    <form id="f2" hidden onsubmit="kirimAuth(event,'daftar')">
-      <label>Nama lengkap dan gelar<input name="nama" required></label>
-      <label>Email<input name="email" type="email" required autocomplete="username"></label>
-      <label>NIDN/NIP<input name="nidn"></label>
-      <label>Program studi<select name="prodi">${prodi}</select></label>
-      <label>Kata sandi (minimal 8 karakter)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
-      <button>Daftar dan masuk</button></form>
-    <p class="mut">Akun kaprodi dan kajur diaktifkan oleh admin jurusan setelah Anda mendaftar.</p></div></main>`;
-}
-function tabAuth(n) {
-  $('#f1').hidden = n !== 1; $('#f2').hidden = n !== 2;
-  $('#t1').className = n === 1 ? 'on' : ''; $('#t2').className = n === 2 ? 'on' : '';
-}
-function kirimAuth(ev, aksi) {
-  ev.preventDefault(); const b = ev.target.querySelector('button'); b.disabled = true;
-  run(async () => setSesi(await api(aksi, Object.fromEntries(new FormData(ev.target))))).finally(() => b.disabled = false);
-}
-
-// ---------- berkas ----------
-const baca = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
-async function kirim(d, f) {
-  if (f.size > S.cfg.maksMB * 1048576) throw new Error('Ukuran berkas maksimal ' + S.cfg.maksMB + ' MB');
-  d.namaFile = f.name; d.mime = f.type || 'application/octet-stream'; d.b64 = await baca(f);
-  return api('unggah', d);
-}
-async function unduh(id) {
-  toast('Menyiapkan berkas...');
-  const r = await api('unduh', { id });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(r.b64), c => c.charCodeAt(0))], { type: r.mime }));
-  a.download = r.namaFile; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-}
-function unggah(ev) {
-  ev.preventDefault(); const f = ev.target, b = f.querySelector('button');
-  b.disabled = true; b.textContent = 'Mengunggah...';
-  run(async () => {
-    const d = Object.fromEntries(new FormData(f)), file = f.berkas.files[0];
-    if (!file) throw new Error('Pilih berkas terlebih dahulu');
-    delete d.berkas; await kirim(d, file);
-    toast('Dokumen diunggah dan diajukan untuk ditelaah'); await render();
-  }).finally(() => { b.disabled = false; b.textContent = '+ Unggah dokumen'; });
-}
-function perbaiki(id) {
-  const i = document.createElement('input'); i.type = 'file';
-  i.onchange = () => i.files[0] && run(async () => {
-    toast('Mengunggah perbaikan...'); await kirim({ id }, i.files[0]);
-    toast('Perbaikan diunggah dan diajukan ulang'); await render();
-  });
-  i.click();
-}
-async function putus(id, status) {
-  await api('telaah', { id, status, catatan: $('#c' + id).value });
-  toast(status === 'Disetujui' ? 'Dokumen disetujui' : 'Permintaan revisi terkirim'); await render();
-}
-
-// ---------- tampilan ----------
-
-async function vDashboard() {
-  const r=S.user.role, docs=await api('dokumen'), total=docs.length;
-  const count=s=>docs.filter(d=>d.status===s).length, approved=count('Disetujui'), pending=count('Diajukan'), revise=count('Perlu revisi');
-  const pct=(a,b)=>b?Math.round(a*100/b):0;
-  let courseInfo='';
-  if(r!=='dosen'){try{const m=await api('monev');const full=(m.kepatuhan||[]).filter(k=>k.RPS&&k['Kontrak Kuliah']&&k['Bahan Ajar']).length;courseInfo='<div class="stat"><b>'+full+'/'+(m.kepatuhan||[]).length+'</b><span>Mata kuliah lengkap</span></div>';}catch(e){}}
-  const cats={};docs.forEach(d=>cats[d.kategori]=(cats[d.kategori]||0)+1);
-  const rows=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<tr><td>'+esc(k)+'</td><td>'+n+'</td><td><div class="bar"><i style="width:'+pct(n,total)+'%"></i></div></td><td>'+pct(n,total)+'%</td></tr>').join('');
-  const latest=docs.slice().sort((a,b)=>new Date(b.diperbarui||0)-new Date(a.diperbarui||0)).slice(0,6);
-  return '<h2>Dashboard</h2><p class="sub">Selamat datang, '+esc(S.user.nama)+'. Ringkasan pengendalian dokumen semester '+esc(S.cfg.semester)+'.</p>'+
-    '<div class="stats"><div class="stat"><b>'+total+'</b><span>Total dokumen</span></div><div class="stat a"><b>'+pending+'</b><span>Menunggu telaah</span></div><div class="stat o"><b>'+approved+'</b><span>Dokumen disetujui</span></div><div class="stat r"><b>'+revise+'</b><span>Perlu perbaikan</span></div>'+courseInfo+'</div>'+
-    '<div class="card"><h3>Ringkasan status dokumen</h3><div class="grid"><div><div class="row"><b>Disetujui</b><b>'+pct(approved,total)+'%</b></div><div class="bar"><i style="width:'+pct(approved,total)+'%"></i></div></div><div><div class="row"><b>Menunggu telaah</b><b>'+pct(pending,total)+'%</b></div><div class="bar"><i style="width:'+pct(pending,total)+'%;background:#d69a22"></i></div></div><div><div class="row"><b>Perlu revisi</b><b>'+pct(revise,total)+'%</b></div><div class="bar"><i style="width:'+pct(revise,total)+'%;background:#dc5252"></i></div></div></div></div>'+
-    '<div class="card"><h3>Dokumen berdasarkan kategori</h3>'+(rows?'<div class="wrap"><table><tr><th>Kategori</th><th>Jumlah</th><th>Proporsi</th><th></th></tr>'+rows+'</table></div>':'<p class="empty">Belum ada data dokumen.</p>')+'</div>'+
-    '<div class="card"><div class="row"><h3>Dokumen terbaru</h3><button class="ghost" onclick="go(\'dokumen\')">Lihat semua dokumen</button></div>'+(latest.length?'<div class="wrap"><table><tr><th>Dokumen</th><th>Kategori</th><th>Program studi</th><th>Status</th><th>Pembaruan</th></tr>'+latest.map(d=>'<tr><td><b>'+esc(d.judul)+'</b><div class="mut">'+esc(d.nama||'')+'</div></td><td>'+esc(d.kategori)+'</td><td>'+esc(d.prodi||'-')+'</td><td>'+chip(d.status)+'</td><td>'+tgl(d.diperbarui)+'</td></tr>').join('')+'</table></div>':'<p class="empty">Belum ada dokumen yang tercatat.</p>')+'</div>';
-}
-async function vMataKuliah() {
-  const mk=await api('matkul');
-  return '<h2>Data Mata Kuliah</h2><p class="sub">Daftar mata kuliah yang terdaftar pada sistem.</p><div class="stats"><div class="stat"><b>'+mk.length+'</b><span>Total mata kuliah</span></div><div class="stat a"><b>'+new Set(mk.map(x=>x.prodi)).size+'</b><span>Program studi</span></div></div><div class="card"><div class="row"><h3>Daftar mata kuliah</h3><span class="mut">Sumber: Google Sheets · MataKuliah</span></div>'+(mk.length?'<div class="wrap"><table><tr><th>No.</th><th>Kode</th><th>Nama mata kuliah</th><th>Program studi</th></tr>'+mk.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(x.kode)+'</b></td><td>'+esc(x.nama)+'</td><td>'+esc(x.prodi)+'</td></tr>').join('')+'</table></div>':'<p class="empty">Data mata kuliah belum tersedia. Isi tab MataKuliah pada Google Sheets.</p>')+'</div>';
-}
-async function vPengguna() {
-  return '<h2>Manajemen Pengguna</h2><p class="sub">Pengelolaan akun dan hak akses aplikasi.</p><div class="card"><h3>Pengaturan akun pengguna</h3><p>Backend saat ini belum menyediakan API untuk menampilkan daftar pengguna, mengubah peran, atau mengaktifkan dan menonaktifkan akun melalui aplikasi.</p><div class="note">Untuk saat ini, pengaturan peran dilakukan melalui tab <b>Users</b> pada Google Sheets. Agar menu ini dapat berfungsi penuh, backend Google Apps Script perlu ditambahkan endpoint khusus manajemen pengguna.</div></div>';
-}
-
-async function vDokumen() {
-  const r = S.user.role;
-  const [docs, mk] = await Promise.all([api('dokumen'), r === 'dosen' ? api('matkul') : []]);
-  const kat = Object.keys(S.cfg.kategori).filter(k => S.cfg.kategori[k] === r);
-  const n = s => docs.filter(d => d.status === s).length;
-  const perbaikan = docs.filter(d => d.status === 'Perlu revisi' && d.email === S.user.email);
-  const info = { dosen: 'Unggah RPS, kontrak kuliah, dan bahan ajar. Kaprodi akan menelaahnya.',
-    kaprodi: 'Unggah dokumen prodi dan pantau dokumen dosen. Kajur menelaah dokumen prodi.',
-    kajur: 'Pantau seluruh dokumen jurusan dan telaah dokumen prodi.' }[r];
-  const form = kat.length ? `<div class="card"><h3>Unggah dokumen baru</h3>
-    <form onsubmit="unggah(event)"><div class="grid">
-      <label>Kategori<select name="kategori">${kat.map(k => `<option>${esc(k)}</option>`).join('')}</select></label>
-      <label>Judul dokumen<input name="judul" required placeholder="Contoh: Kimia Analisis Farmasi"></label>
-      ${r === 'dosen' ? `<label>Kode mata kuliah<input name="mk" list="mkl" placeholder="Pilih atau ketik kode"><datalist id="mkl">${mk.map(m => `<option value="${esc(m.kode)}" label="${esc(m.nama)}">`).join('')}</datalist></label>
-      <label>Program studi<select name="prodi">${S.cfg.prodi.map(p => `<option${p === S.user.prodi ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select></label>` : ''}
-      <label>Berkas (maks. ${S.cfg.maksMB} MB)<input type="file" name="berkas"></label>
-    </div><button>+ Unggah dokumen</button></form></div>` : '';
-  const perb = perbaikan.length ? `<div class="card red"><h3>Dokumen yang perlu diperbaiki (${perbaikan.length})</h3>
-    <p class="sub">Perbaiki sesuai catatan penelaah, lalu unggah perbaikan. Versi baru otomatis diajukan kembali.</p>
-    ${perbaikan.map(d => `<div class="item"><div class="row"><div><b>${esc(d.judul)}</b> <span class="mut">${esc(d.kategori)}, versi ${d.versi}</span> ${chip(d.status)}</div>
-      <button onclick="perbaiki('${esc(d.id)}')">Unggah perbaikan</button></div>
-      <div class="note"><b>${esc(d.peninjau)}</b> (${tgl(d.ditinjau)}): ${esc(d.catatan)}</div></div>`).join('')}</div>` : '';
-  const tabel = docs.length ? `<div class="wrap"><table><tr><th>Dokumen</th>${r !== 'dosen' ? '<th>Pengunggah</th>' : ''}<th>Prodi</th><th>Versi</th><th>Status</th><th>Diperbarui</th><th></th></tr>
-    ${docs.map(d => `<tr><td><b>${esc(d.judul)}</b><div class="mut">${esc(d.kategori)}${d.mk ? ', ' + esc(d.mk) : ''}</div></td>
-      ${r !== 'dosen' ? `<td>${esc(d.nama)}</td>` : ''}<td>${esc(d.prodi)}</td><td>${d.versi}</td><td>${chip(d.status)}</td><td>${tgl(d.diperbarui)}</td>
-      <td><button class="ghost" onclick="run(()=>unduh('${esc(d.id)}'))">Unduh</button></td></tr>`).join('')}</table></div>`
-    : '<p class="empty">Belum ada dokumen. Unggah dokumen pertama Anda di atas.</p>';
-  return `<h2>${JUDUL[r]}</h2><p class="sub">${info} Semester ${esc(S.cfg.semester)}.</p>
-    <div class="stats"><div class="stat"><b>${docs.length}</b><span>Total dokumen</span></div>
-    <div class="stat a"><b>${n('Diajukan')}</b><span>Menunggu telaah</span></div>
-    <div class="stat o"><b>${n('Disetujui')}</b><span>Disetujui</span></div>
-    <div class="stat r"><b>${n('Perlu revisi')}</b><span>Perlu revisi</span></div></div>
-    ${perb}${form}<div class="card"><h3>Daftar dokumen</h3>${tabel}</div>`;
-}
-async function vTelaah() {
-  const q = (await api('dokumen')).filter(d => d.bisaTelaah);
-  return `<h2>Telaah dokumen</h2><p class="sub">Dokumen yang menunggu keputusan Anda. Beri catatan jika meminta revisi.</p>` +
-    (q.length ? q.map(d => `<div class="card"><div class="row"><div><b>${esc(d.judul)}</b> <span class="mut">${esc(d.kategori)}, versi ${d.versi}</span>
-      <div class="mut">${esc(d.nama)}, ${esc(d.prodi)}${d.mk ? ', ' + esc(d.mk) : ''}. Diajukan ${tgl(d.diperbarui)}</div></div>
-      <button class="ghost" onclick="run(()=>unduh('${esc(d.id)}'))">Unduh</button></div>
-      <textarea id="c${esc(d.id)}" placeholder="Catatan (wajib jika meminta revisi)"></textarea>
-      <div class="row" style="justify-content:flex-start"><button onclick="run(()=>putus('${esc(d.id)}','Disetujui'))">Setujui</button>
-      <button class="warn" onclick="run(()=>putus('${esc(d.id)}','Perlu revisi'))">Minta revisi</button></div></div>`).join('')
-      : '<div class="card empty">Tidak ada dokumen yang menunggu telaah.</div>');
-}
-async function vMonev() {
-  const m = await api('monev'), t = m.status, tot = t.Diajukan + t.Disetujui + t['Perlu revisi'];
-  const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
-  const lengkap = m.kepatuhan.filter(k => k.RPS && k['Kontrak Kuliah'] && k['Bahan Ajar']).length;
-  const kat = m.kategori.map(k => { const s = k.Diajukan + k.Disetujui + k['Perlu revisi'];
-    return `<tr><td>${esc(k.nama)}</td><td>${s}</td><td>${k.Diajukan}</td><td>${k['Perlu revisi']}</td><td>${k.Disetujui}</td>
-    <td><div class="bar" title="${pct(k.Disetujui, s)}% disetujui"><i style="width:${pct(k.Disetujui, s)}%"></i></div></td></tr>`; }).join('');
-  const kep = m.kepatuhan.length ? `<p class="sub">${lengkap} dari ${m.kepatuhan.length} mata kuliah sudah memiliki RPS, kontrak kuliah, dan bahan ajar.</p>
-    <div class="wrap"><table><tr><th>Mata kuliah</th><th>Dosen</th><th>RPS</th><th>Kontrak</th><th>Bahan ajar</th></tr>
-    ${m.kepatuhan.map(k => `<tr><td><b>${esc(k.nama)}</b><div class="mut">${esc(k.kode)}, ${esc(k.prodi)}</div></td><td>${esc(k.dosen)}</td>
-    <td>${chip(k.RPS)}</td><td>${chip(k['Kontrak Kuliah'])}</td><td>${chip(k['Bahan Ajar'])}</td></tr>`).join('')}</table></div>`
-    : '<p class="empty">Isi tab MataKuliah di Google Sheet untuk melihat kepatuhan per mata kuliah.</p>';
-  return `<h2>Monev dokumen</h2><p class="sub">Ringkasan semester ${esc(m.semester)}.</p>
-    <div class="stats"><div class="stat"><b>${tot}</b><span>Dokumen masuk</span></div>
-    <div class="stat a"><b>${t.Diajukan}</b><span>Menunggu telaah</span></div>
-    <div class="stat o"><b>${pct(t.Disetujui, tot)}%</b><span>Disetujui (${t.Disetujui} dokumen)</span></div>
-    <div class="stat r"><b>${t['Perlu revisi']}</b><span>Perlu revisi</span></div></div>
-    <div class="card"><h3>Per kategori dokumen</h3><div class="wrap"><table><tr><th>Kategori</th><th>Masuk</th><th>Menunggu</th><th>Revisi</th><th>Disetujui</th><th>Progres</th></tr>${kat}</table></div></div>
-    <div class="card"><h3>Kepatuhan per mata kuliah</h3>${kep}</div>`;
-}
-async function render() {
-  if (!S.cfg) S.cfg = await api('config');
-  if (!S.user) return viewAuth();
-  const r = S.user.role;
-  const v = [['dashboard','Dashboard'],['dokumen','Manajemen Dokumen'],['matkul','Data Mata Kuliah']];
-  if (r !== 'dosen') v.push(['monev','Monitoring dan Evaluasi']);
-  if (r === 'kajur') v.push(['pengguna','Manajemen Pengguna']);
-  const nav = v.map(([k,t]) => `<button class="${S.view===k?'on':''}" onclick="go('${k}')">${t}</button>`).join('')
-    + `<span class="who">${esc(S.user.nama)} · ${esc(r)}</span><button class="out" onclick="keluar()">Keluar</button>`;
-  $('#app').innerHTML = head(nav) + '<main><p class="sub">Memuat data...</p></main>';
-  const pages = {dashboard:vDashboard,dokumen:vDokumen,matkul:vMataKuliah,monev:vMonev,pengguna:vPengguna};
-  if (!pages[S.view] || !v.some(x=>x[0]===S.view)) S.view='dashboard';
-  try { $('main').innerHTML = await pages[S.view](); }
-  catch(e) { if(S.user) $('main').innerHTML = `<div class="card red"><h3>Gagal memuat data</h3><p>${esc(e.message)}</p><button class="ghost" onclick="render()">Coba lagi</button></div>`; }
-}
-if (API_URL.indexOf('GANTI') === 0) {
-  $('#app').innerHTML = head() + '<main><div class="card red"><b>Alamat backend belum diatur.</b><p>Ganti nilai API_URL di index.html dengan URL web app Apps Script (lihat README).</p></div></main>';
-} else run(render);
+async function downloadDoc(id,kind){try{toast('Menyiapkan file...');const r=await api('unduh',{id:id,jenis:kind});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.b64),c=>c.charCodeAt(0))],{type:r.mime}));a.download=r.namaFile;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}catch(e){toast(e.message,true)}}
+async function showHistory(id){try{const rows=await api('riwayat',{id});const html=rows.length?rows.map(r=>`<div class="history-item"><b>${esc(r.labelVersi)}</b> · ${badge(r.status)}<div class="muted">${date(r.diunggahPada)} · ${esc(r.nama)}</div><div>${esc(r.catatan||'Tidak ada catatan telaah')}</div></div>`).join(''):'<p class="muted">Belum ada versi sebelumnya.</p>';const box=document.createElement('div');box.className='card';box.innerHTML=`<h3>Riwayat versi</h3><div class="history">${html}</div><button class="ghost" onclick="this.parentElement.remove()">Tutup</button>`;$('#page').prepend(box)}catch(e){toast(e.message,true)}}
+async function reviewPage(){const docs=(await api('dokumen')).filter(d=>d.bisaTelaah);return `<h1 class="page-title">Antrean Verifikasi</h1><p class="subtitle">Dokumen yang menunggu penilaian verifikator sesuai kewenangan.</p>${docs.length?docs.map(d=>`<div class="card"><div class="grid"><div><h3>${esc(d.judul)}</h3><div class="muted">${esc(d.kategori)} · ${esc(d.nama)} · ${esc(d.prodi)} · ${esc(d.labelVersi)}</div></div><div>${badge(d.status)} ${d.terlambat?'<span class="pill red">Terlambat</span>':''}</div></div><div class="actions"><button class="ghost" onclick="downloadDoc('${esc(d.id)}','utama')">Unduh dokumen</button>${d.namaFileIntegrasi?`<button class="ghost" onclick="downloadDoc('${esc(d.id)}','integrasi')">Unduh integrasi</button>`:''}</div><label class="field">Catatan verifikator<textarea id="note_${esc(d.id)}" placeholder="Wajib diisi jika meminta revisi"></textarea></label><div class="actions"><button onclick="reviewDecision('${esc(d.id)}','Disetujui')">Setujui</button><button class="danger" onclick="reviewDecision('${esc(d.id)}','Perlu Revisi')">Minta Revisi</button></div></div>`).join(''):'<div class="card empty">Tidak ada dokumen yang menunggu verifikasi.</div>'}`}
+async function reviewDecision(id,status){const catatan=$('#note_'+CSS.escape(id)).value;try{await api('telaah',{id,status,catatan});toast('Keputusan verifikasi disimpan.');await render()}catch(e){toast(e.message,true)}}
+async function reportPage(){const m=await api('monev');return `<h1 class="page-title">Laporan Monev</h1><p class="subtitle">Rekapitulasi semester ${esc(m.semester)}.</p><div class="stats"><div class="stat"><b>${m.total}</b><span>Total dokumen</span></div><div class="stat"><b>${m.diajukan}</b><span>Menunggu verifikasi</span></div><div class="stat"><b>${m.disetujui}</b><span>Disetujui</span></div><div class="stat"><b>${m.revisi}</b><span>Perlu revisi</span></div><div class="stat"><b>${m.terlambat}</b><span>Terlambat</span></div></div><div class="card"><h3>Rekap per jenis dokumen</h3><div class="table-wrap"><table><tr><th>Kategori</th><th>Total</th><th>Diajukan</th><th>Disetujui</th><th>Revisi</th><th>Terlambat</th></tr>${m.categories.map(c=>`<tr><td>${esc(c.kategori)}</td><td>${c.total}</td><td>${c.diajukan}</td><td>${c.disetujui}</td><td>${c.revisi}</td><td>${c.terlambat}</td></tr>`).join('')}</table></div></div><div class="card"><h3>Kepatuhan per mata kuliah</h3>${m.kepatuhan.length?`<div class="table-wrap"><table><tr><th>Mata kuliah</th><th>Dosen</th>${S.cfg.kategori.map(k=>`<th>${esc(k)}</th>`).join('')}</tr>${m.kepatuhan.map(x=>`<tr><td>${esc(x.nama)}<div class="muted">${esc(x.kode)} · ${esc(x.prodi)}</div></td><td>${esc(x.dosen)}</td>${S.cfg.kategori.map(k=>`<td>${badge(x[k])}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p class="empty">Belum ada data mata kuliah. Isi tab MataKuliah pada Google Sheets.</p>'}</div>`}
+async function deadlinePage(){const rows=await api('deadline');return `<h1 class="page-title">Pengaturan Deadline</h1><p class="subtitle">Halaman khusus PJ Mutu Jurusan untuk menetapkan batas waktu pengumpulan.</p><div class="card"><h3>Atur batas waktu</h3>${S.cfg.kategori.map(k=>{const x=rows.find(d=>d.kategori===k);const v=x&&x.batasWaktu?new Date(x.batasWaktu).toISOString().slice(0,10):'';return `<form class="grid" onsubmit="saveDeadline(event,'${esc(k)}')"><label class="field">${esc(k)}<input name="date" type="date" value="${v}"></label><div style="align-self:end;padding-bottom:12px"><button>Simpan deadline</button></div></form>`}).join('')}</div>`}
+async function saveDeadline(e,k){e.preventDefault();try{await api('simpanDeadline',{kategori:k,batasWaktu:e.target.elements.date.value});toast('Deadline berhasil disimpan.');await render()}catch(x){toast(x.message,true)}}
+async function usersPage(){const rows=await api('pengguna');return `<h1 class="page-title">Verifikasi Pengguna</h1><p class="subtitle">PJ Mutu memverifikasi akun Kajur dan Kaprodi setelah alamat email dikonfirmasi melalui OTP.</p><div class="card"><h3>Daftar pengguna</h3><div class="table-wrap"><table><tr><th>Nama / Email</th><th>Prodi</th><th>Verifikasi email</th><th>Role</th><th>Status</th><th>Aksi</th></tr>${rows.map(u=>`<tr><td><b>${esc(u.nama)}</b><div class="muted">${esc(u.email)}</div></td><td>${esc(u.prodi)}</td><td>${String(u.emailVerified)==='true'||u.emailVerified===true?'<span class="pill green">Terverifikasi</span>':'<span class="pill red">Belum OTP</span>'}</td><td><select id="role_${esc(u.email)}" ${u.email.toLowerCase()===S.cfg.adminEmail.toLowerCase()?'disabled':''}><option value="dosen" ${u.role==='dosen'?'selected':''}>Dosen</option><option value="kajur" ${u.role==='kajur'?'selected':''}>Kajur</option><option value="kaprodi_d3" ${u.role==='kaprodi_d3'?'selected':''}>Kaprodi D3</option><option value="kaprodi_d4" ${u.role==='kaprodi_d4'?'selected':''}>Kaprodi D4</option><option value="pj_mutu" disabled>PJ Mutu</option></select></td><td>${esc(u.statusAkun)}</td><td>${u.email.toLowerCase()===S.cfg.adminEmail.toLowerCase()?'<span class="muted">Admin utama</span>':`<button onclick="approveUser('${esc(u.email)}','${esc(u.prodi)}')">Aktifkan / Simpan</button>`}</td></tr>`).join('')}</table></div></div>`}
+async function approveUser(email,prodi){const role=$('#role_'+CSS.escape(email)).value;try{await api('aturPengguna',{email,role,prodi,aktif:true});toast('Peran dan status akun diperbarui.');await render()}catch(e){toast(e.message,true)}}
+if(API_URL.startsWith('GANTI_')){$('#app').innerHTML='<div class="login-wrap"><div class="login-card"><h1>Konfigurasi belum selesai</h1><p>Ganti API_URL pada index.html dengan URL Web App Apps Script yang berakhiran /exec.</p></div></div>'}else render();
 </script>
 </body>
 </html>
